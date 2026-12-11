@@ -1,0 +1,17 @@
+#include <stdio.h>
+#include <string.h>
+int main() 
+{
+    char str[200];
+    int manualLen = 0;
+    printf("Enter string: ");
+    scanf("%199s", str);
+    while (str[manualLen] != '\0') 
+{
+    manualLen++;
+}
+
+    printf("Length using strlen() = %zu\n", strlen(str));
+    printf("Length without strlen() = %d\n", manualLen);
+    return 0;
+}
