@@ -1,0 +1,58 @@
+#include <stdio.h>
+int main()
+{
+    int students, subjects, i, j;
+    int marks[50][50];
+    int stuTotal, topTotal = -1, topper = 1;
+    int subTotal;
+    float bestSubAvg = -1.0f;
+    int bestSub = 1;
+    printf("Number of students: ");
+    scanf("%d", &students);
+    printf("Number of subjects: ");
+    scanf("%d", &subjects);
+    for (i = 0; i < students; i++)
+    {
+        printf("Student %d marks: ", i + 1);
+        for (j = 0; j < subjects; j++) 
+    {
+            scanf("%d", &marks[i][j]);
+        }
+    }
+    printf("\n--- Student Summary ---\n");
+    for (i = 0; i < students; i++) 
+    {
+        stuTotal = 0;
+        for (j = 0; j < subjects; j++) 
+    {
+            stuTotal += marks[i][j];
+    }
+        printf("Student %d Total = %d, Average = %.2f\n",
+               i + 1, stuTotal, (float)stuTotal / subjects);
+        if (stuTotal > topTotal) 
+    {
+            topTotal = stuTotal;
+            topper = i + 1;
+        }
+    }
+
+    printf("\n--- Subject Summary ---\n");
+    for (j = 0; j < subjects; j++) 
+    {
+        subTotal = 0;
+        for (i = 0; i < students; i++) 
+    {
+            subTotal += marks[i][j];
+    }
+        float avg = (float)subTotal / students;
+        printf("Subject %d Total = %d, Average = %.2f\n", j + 1, subTotal, avg);
+        if (avg > bestSubAvg) 
+    {
+            bestSubAvg = avg;
+            bestSub = j + 1;
+        }
+    }
+    printf("\nTopper = Student %d\n", topper);
+    printf("Highest Class Average Subject = Subject %d\n", bestSub);
+    return 0;
+}
