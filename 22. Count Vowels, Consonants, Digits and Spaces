@@ -1,0 +1,34 @@
+#include <stdio.h>
+#include <ctype.h>
+int main() 
+{
+    char line[300];
+    int i = 0, vowels = 0, consonants = 0, digits = 0, spaces = 0;
+    printf("Enter text: ");
+    fgets(line, sizeof(line), stdin);
+    while (line[i] != '\0') 
+{
+        if (isalpha((unsigned char)line[i])) 
+{
+        char ch = tolower((unsigned char)line[i]);
+        if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u')
+                vowels++;
+        else
+                consonants++;
+} 
+else if (isdigit((unsigned char)line[i])) 
+{
+            digits++;
+} 
+else if (line[i] == ' ') 
+{
+      spaces++;
+}
+      i++;
+    }
+    printf("Vowels = %d\n", vowels);
+    printf("Consonants = %d\n", consonants);
+    printf("Digits = %d\n", digits);
+    printf("Spaces = %d\n", spaces);
+    return 0;
+}
