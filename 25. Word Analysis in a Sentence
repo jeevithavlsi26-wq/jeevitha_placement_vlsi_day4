@@ -1,0 +1,38 @@
+#include <stdio.h>
+int main() 
+{
+    char sentence[500];
+    int i = 0, chars = 0, words = 0, spaces = 0, noSpaces = 0;
+    int inWord = 0;
+    printf("Enter sentence: ");
+    fgets(sentence, sizeof(sentence), stdin);
+    while (sentence[i] != '\0') 
+    {
+        if (sentence[i] == '\n') 
+    {
+            i++;
+            continue;
+    }
+        chars++;
+        if (sentence[i] == ' ') 
+    {
+            spaces++;
+            inWord = 0;
+    } 
+    else 
+    {
+            noSpaces++;
+            if (!inWord) 
+    {
+                words++;
+                inWord = 1;
+    }
+    }
+        i++;
+    }
+    printf("Characters = %d\n", chars);
+    printf("Words = %d\n", words);
+    printf("Spaces = %d\n", spaces);
+    printf("Characters without spaces = %d\n", noSpaces);
+    return 0;
+}
